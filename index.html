@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store - Digital Products & Dropshipping</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica',
+                'Arial', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            color: #1f2937;
+        }
+
+        /* Navigation */
+        nav {
+            border-bottom: 1px solid #f3f4f6;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 10;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #2563eb, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: #2563eb;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom right, #f9fafb, white, #f0f9ff);
+            padding: 5rem 1rem;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.25rem;
+            font-weight: bold;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #4b5563;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #2563eb;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .emoji-box {
+            width: 16rem;
+            height: 16rem;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 4rem 1rem;
+            background: white;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #111827;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .category-emoji {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        /* Product Types Section */
+        .product-types {
+            padding: 4rem 1rem;
+            background: white;
+        }
+
+        .types-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .type-card {
+            border-radius: 0.75rem;
+            padding: 2rem;
+            border: 1px solid transparent;
+        }
+
+        .type-card.digital {
+            background: linear-gradient(135deg, #dbeafe, #ecf0fe);
+            border-color: #3b82f6;
+        }
+
+        .type-card.physical {
+            background: linear-gradient(135deg, #fed7aa, #fef3c7);
+            border-color: #f97316;
+        }
+
+        .type-emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .type-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .type-list {
+            list-style: none;
+        }
+
+        .type-list li {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            color: #374151;
+        }
+
+        .type-list .check {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 4rem 1rem;
+            background: #f9fafb;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .benefit-card:hover {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .benefit-desc {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(to right, #2563eb, #06b6d4);
+            padding: 5rem 1rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+            color: #e0f2fe;
+        }
+
+        .cta-section .cta-button {
+            background-color: white;
+            color: #2563eb;
+        }
+
+        .cta-section .cta-button:hover {
+            background-color: #f0f9ff;
+        }
+
+        .cta-note {
+            color: #e0f2fe;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-text {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .footer-text p:first-child {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 1.875rem;
+            }
+
+            .types-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .emoji-box {
+                width: 12rem;
+                height: 12rem;
+                font-size: 3rem;
+            }
+
+            .cta-section h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Smart Store</div>
+            <a href="#shop" class="nav-link">Browse Products</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Digital Products & Smart Solutions</h1>
+                <p>Explore our collection of digital products, e-books, and guides. Plus premium smart home devices, electronics, and gadgets at unbeatable prices. Your complete destination for digital and physical products.</p>
+                <a href="#shop" class="cta-button">Start Shopping →</a>
+            </div>
+            <div class="hero-image">
+                <div class="emoji-box">🛍️</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="section-container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-emoji">📚</div>
+                    <div class="category-name">Digital Products</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-emoji">📖</div>
+                    <div class="category-name">E-Books & Guides</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-emoji">🏠</div>
+                    <div class="category-name">Smart Home</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-emoji">📱</div>
+                    <div class="category-name">Electronics</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-emoji">⌚</div>
+                    <div class="category-name">Accessories</div>
+                </div>
+                <div class="category-card">
+                    <div class="category-emoji">🎮</div>
+                    <div class="category-name">Gadgets</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Types Section -->
+    <section class="product-types">
+        <div class="section-container">
+            <h2 class="section-title">Two Ways to Shop</h2>
+            <div class="types-grid">
+                <!-- Digital Products -->
+                <div class="type-card digital">
+                    <div class="type-emoji">💻</div>
+                    <h3 class="type-title">Digital Products</h3>
+                    <ul class="type-list">
+                        <li><span class="check">✓</span> <span>Instant access after purchase</span></li>
+                        <li><span class="check">✓</span> <span>E-books, guides & templates</span></li>
+                        <li><span class="check">✓</span> <span>Download anytime, anywhere</span></li>
+                        <li><span class="check">✓</span> <span>No shipping costs</span></li>
+                    </ul>
+                </div>
+
+                <!-- Dropshipping Products -->
+                <div class="type-card physical">
+                    <div class="type-emoji">📦</div>
+                    <h3 class="type-title">Dropshipping Products</h3>
+                    <ul class="type-list">
+                        <li><span class="check">✓</span> <span>Premium quality gadgets & electronics</span></li>
+                        <li><span class="check">✓</span> <span>Smart home & accessories</span></li>
+                        <li><span class="check">✓</span> <span>Fast & secure delivery</span></li>
+                        <li><span class="check">✓</span> <span>Unbeatable prices</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="section-container">
+            <h2 class="section-title">Why Choose Smart Store?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚚</div>
+                    <h3 class="benefit-title">Fast Shipping</h3>
+                    <p class="benefit-desc">Quick delivery to your doorstep</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3 class="benefit-title">Secure Payment</h3>
+                    <p class="benefit-desc">100% secure transactions</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⭐</div>
+                    <h3 class="benefit-title">Quality Products</h3>
+                    <p class="benefit-desc">Premium quality items</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="shop">
+        <h2>Start Shopping Today!</h2>
+        <p>Browse our collection of digital products and dropshipping items. Find instant access to digital guides or order premium physical products delivered to your door.</p>
+        <a href="https://smartstore.myshopify.com" target="_blank" rel="noopener noreferrer" class="cta-button">🛒 Visit Smart Store</a>
+        <p class="cta-note">Click the button above to visit our Shopify store</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-text">
+            <p>&copy; 2024 Smart Store. All rights reserved.</p>
+            <p>Your destination for smart home and tech products</p>
+        </div>
+    </footer>
+</body>
+</html>
