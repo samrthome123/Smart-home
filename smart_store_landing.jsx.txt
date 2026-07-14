@@ -1,0 +1,199 @@
+import React, { useState } from 'react';
+import { ShoppingCart, Truck, Shield, Star, ChevronRight } from 'lucide-react';
+
+export default function SmartStoreLanding() {
+  const [hoveredCategory, setHoveredCategory] = useState(null);
+
+  const categories = [
+    { name: 'Digital Products', icon: '📚', color: '#00D4FF', type: 'digital' },
+    { name: 'E-Books & Guides', icon: '📖', color: '#6366F1', type: 'digital' },
+    { name: 'Smart Home', icon: '🏠', color: '#EC4899', type: 'dropship' },
+    { name: 'Electronics', icon: '📱', color: '#F59E0B', type: 'dropship' },
+    { name: 'Accessories', icon: '⌚', color: '#00D4FF', type: 'dropship' },
+    { name: 'Gadgets', icon: '🎮', color: '#6366F1', type: 'dropship' }
+  ];
+
+  const benefits = [
+    { icon: <Truck className="w-6 h-6" />, title: 'Fast Shipping', desc: 'Quick delivery to your doorstep' },
+    { icon: <Shield className="w-6 h-6" />, title: 'Secure Payment', desc: '100% secure transactions' },
+    { icon: <Star className="w-6 h-6" />, title: 'Quality Products', desc: 'Premium quality items' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Navigation */}
+      <nav className="border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+            Smart Store
+          </div>
+          <a href="#shop" className="text-sm font-medium text-gray-700 hover:text-blue-600">
+            Browse Products
+          </a>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-blue-50 py-20 sm:py-32">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                Digital Products & Smart Solutions
+              </h1>
+              <p className="text-lg text-gray-600 mb-8">
+                Explore our collection of digital products, e-books, and guides. Plus premium smart home devices, electronics, and gadgets at unbeatable prices. Your complete destination for digital and physical products.
+              </p>
+              <a
+                href="#shop"
+                className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Start Shopping <ChevronRight className="w-5 h-5" />
+              </a>
+            </div>
+            <div className="flex justify-center">
+              <div className="relative w-64 h-64 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-2xl flex items-center justify-center text-6xl shadow-2xl">
+                🛍️
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Shop by Category</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {categories.map((cat, idx) => (
+              <div
+                key={idx}
+                onMouseEnter={() => setHoveredCategory(idx)}
+                onMouseLeave={() => setHoveredCategory(null)}
+                className="group cursor-pointer"
+              >
+                <div
+                  className={`bg-gray-50 rounded-xl p-8 text-center transition-all duration-300 ${
+                    hoveredCategory === idx ? 'shadow-lg scale-105 bg-gradient-to-br' : ''
+                  }`}
+                  style={{
+                    background: hoveredCategory === idx ? `linear-gradient(135deg, ${cat.color}15, ${cat.color}05)` : ''
+                  }}
+                >
+                  <div className="text-4xl mb-4">{cat.icon}</div>
+                  <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+                    {cat.name}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Types Info */}
+      <section className="py-16 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Two Ways to Shop</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Digital Products */}
+            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 border border-blue-200">
+              <div className="text-4xl mb-4">💻</div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Digital Products</h3>
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Instant access after purchase</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>E-books, guides & templates</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Download anytime, anywhere</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>No shipping costs</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Dropshipping Products */}
+            <div className="bg-gradient-to-br from-orange-50 to-pink-50 rounded-xl p-8 border border-orange-200">
+              <div className="text-4xl mb-4">📦</div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Dropshipping Products</h3>
+              <ul className="space-y-3 text-gray-700">
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Premium quality gadgets & electronics</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Smart home & accessories</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Fast & secure delivery</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-green-500">✓</span>
+                  <span>Unbeatable prices</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">Why Choose Smart Store?</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {benefits.map((benefit, idx) => (
+              <div key={idx} className="bg-white rounded-xl p-8 shadow-sm hover:shadow-md transition-shadow">
+                <div className="text-blue-600 mb-4">{benefit.icon}</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{benefit.title}</h3>
+                <p className="text-gray-600">{benefit.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section id="shop" className="py-20 bg-gradient-to-r from-blue-600 to-cyan-500">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
+            Start Shopping Today!
+          </h2>
+          <p className="text-lg text-blue-100 mb-8 max-w-2xl mx-auto">
+            Browse our collection of digital products and dropshipping items. Find instant access to digital guides or order premium physical products delivered to your door.
+          </p>
+          <a
+            href="https://smartstore.myshopify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors shadow-lg"
+          >
+            <ShoppingCart className="w-5 h-5" />
+            Visit Smart Store
+          </a>
+          <p className="text-blue-100 text-sm mt-4">
+            Click the button above to visit our Shopify store
+          </p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-gray-400 py-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <p>&copy; 2024 Smart Store. All rights reserved.</p>
+          <p className="text-sm mt-2">Your destination for smart home and tech products</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
